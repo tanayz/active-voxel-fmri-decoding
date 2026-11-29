@@ -1,19 +1,26 @@
 #!/usr/bin/env bash
-# Final assembly for the manuscript: merge per-subject Haxby results -> regenerate number macros
-# -> redraw Figure 1 -> compile (pdflatex, bibtex, pdflatex x2) -> sanity checks.
+# Assemble the paper's results: merge per-subject Haxby results -> regenerate the number macros
+# (numbers.tex, numbers_robustness.tex) -> redraw the figures -> optionally compile a manuscript that
+# \inputs those macro files.
 #
-# Usage (from paper/):  bash build_biorxiv.sh <results_dir>
+# Usage (from paper/):  bash build_results.sh <results_dir>
 # where <results_dir> contains:
 #   haxby_vt_final_s{1..6}.json            (one procedure, one library-version set)
 #   haxby_nilearn_baseline_results.json    (same version set)
 #   haxby_vt_final_local.json              (optional: second version set, robustness check)
 #   haxby_nilearn_baseline_local.json      (optional: second version set, robustness check)
+# Optional environment variables:
+#   RUN     directory holding the StarPlus and combined-levers outputs (default ../../_run_outputs)
+#   EXTRAS  directory with the robustness outputs: null-label leakage, simulation, whole-brain ablation,
+#           selection anatomy, selector robustness, closed-form check (default $RUN/robustness_output)
+#   MAPS    directory with the selection-frequency / VT / mean-EPI NIfTI maps (draws the anatomy figure)
+#   MAIN    manuscript to compile, without .tex (skipped when unset)
+#   PYTHON, PYPLOT  interpreters (PYPLOT needs matplotlib; defaults to PYTHON)
 set -euo pipefail
 R="${1:?results dir}"
-RUN="../../_run_outputs"
+RUN="${RUN:-../../_run_outputs}"
 PY="${PYTHON:-python}"
-PYPLOT="${PYPLOT:-$PY}"       # interpreter with matplotlib, if different
-export PATH="/e/MiKTeX/miktex/bin/x64:$PATH"
+PYPLOT="${PYPLOT:-$PY}"
 
 $PY merge_haxby_final.py haxby_vt_final_results.json "$R"/haxby_vt_final_s1.json "$R"/haxby_vt_final_s2.json \
     "$R"/haxby_vt_final_s3.json "$R"/haxby_vt_final_s4.json "$R"/haxby_vt_final_s5.json "$R"/haxby_vt_final_s6.json
@@ -34,6 +41,7 @@ NL=$(first "$R/haxby_nilearn_baseline_local.json" "$R"/haxby_nilearn_baseline_lo
 EXTRAS="${EXTRAS:-$RUN/robustness_output}"
 [ -d "$EXTRAS" ] && ARGS+=(--extras "$EXTRAS")
 $PY make_numbers.py "${ARGS[@]}"
+[ -f "$EXTRAS/selection_bias_theory.json" ] && $PY make_numbers_robustness.py "$EXTRAS"
 
 FIGARGS=(--haxby-final haxby_vt_final_results.json
          --starplus "$RUN/starplus_nested_output/starplus_nested_cv_results.json"
@@ -41,16 +49,20 @@ FIGARGS=(--haxby-final haxby_vt_final_results.json
 [ -f "$R/starplus_ablation_results.json" ] && FIGARGS+=(--starplus-ablation "$R/starplus_ablation_results.json")
 $PYPLOT make_figures.py "${FIGARGS[@]}" 2>&1 | grep -v -i "warn" || true
 [ -f "$EXTRAS/leakage_simulation.json" ] && { $PYPLOT make_fig2.py "$EXTRAS/leakage_simulation.json" 2>&1 | grep -v -i "warn" || true; }
-
-pdflatex -interaction=nonstopmode -halt-on-error main_biorxiv.tex > build_biorxiv.log 2>&1
-bibtex main_biorxiv > bibtex_biorxiv.log 2>&1
-pdflatex -interaction=nonstopmode -halt-on-error main_biorxiv.tex >> build_biorxiv.log 2>&1
-pdflatex -interaction=nonstopmode -halt-on-error main_biorxiv.tex >> build_biorxiv.log 2>&1
+[ -n "${MAPS:-}" ] && { $PYPLOT make_fig3.py "$MAPS" "$EXTRAS" haxby_vt_final_results.json 2>&1 | grep -v -i "warn" || true; }
+[ -f "$EXTRAS/selection_bias_theory.json" ] && { $PYPLOT make_fig4.py "$EXTRAS/selection_bias_theory.json" 2>&1 | grep -v -i "warn" || true; }
 
 echo "--- checks ---"
-echo "pages: $(pdfinfo main_biorxiv.pdf | grep Pages)"
-echo "unresolved macros (should be 0): $(grep -c '{?}' numbers_biorxiv.tex || true)"
-echo "PENDING markers (should be 0): $(grep -c PENDING numbers_biorxiv.tex || true)"
-echo "undefined refs/cites: $(grep -c 'undefined' main_biorxiv.log || true)"
-echo "overfull boxes: $(grep -c Overfull main_biorxiv.log || true)"
-pdftotext main_biorxiv.pdf - | grep -n "?\s*\\\\%\|??\| ? " | head -5 || true
+for f in numbers.tex numbers_robustness.tex; do
+    [ -f "$f" ] && echo "$f: unresolved macros (should be 0): $(grep -c '{?}' "$f" || true); PENDING markers (should be 0): $(grep -c PENDING "$f" || true)"
+done
+
+if [ -n "${MAIN:-}" ]; then
+    pdflatex -interaction=nonstopmode -halt-on-error "$MAIN.tex" > "build_$MAIN.log" 2>&1
+    bibtex "$MAIN" >> "build_$MAIN.log" 2>&1
+    pdflatex -interaction=nonstopmode -halt-on-error "$MAIN.tex" >> "build_$MAIN.log" 2>&1
+    pdflatex -interaction=nonstopmode -halt-on-error "$MAIN.tex" >> "build_$MAIN.log" 2>&1
+    echo "pages: $(pdfinfo "$MAIN.pdf" | grep Pages)"
+    echo "undefined refs/cites: $(grep -c 'undefined' "$MAIN.log" || true)"
+    echo "overfull boxes: $(grep -c Overfull "$MAIN.log" || true)"
+fi

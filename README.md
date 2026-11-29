@@ -76,7 +76,9 @@ tier).
 | Script | Produces |
 |---|---|
 | `merge_haxby_final.py` | Merges the per-subject `haxby_vt_final_s*.json` files from split runs into one results file, refusing to mix runs with different library versions or configs. |
-| `make_numbers.py` | Generates the LaTeX macro file (`numbers_biorxiv.tex`) that feeds every results-derived number in the manuscript from the JSON outputs above, so tables and prose cannot drift from the result files. |
+| `build_results.sh` | Runs the steps below in order: merges the per-subject Haxby results, regenerates both macro files, redraws the figures (the anatomy figure when `MAPS` points to the NIfTI maps) and, if `MAIN` names a manuscript, compiles it. Usage and environment variables are in its header. |
+| `make_numbers.py` | Generates the LaTeX macro file (`numbers.tex`) that feeds every results-derived number in the manuscript from the JSON outputs above, so tables and prose cannot drift from the result files. |
+| `make_numbers_robustness.py` | Generates `numbers_robustness.tex`: the selector / classifier robustness tables (from `haxby_selector_robustness.py` and `haxby_rbf_tuned.py`) and the closed-form check (from `selection_bias_theory.py`). |
 | `selection_stats.py` | Corrected resampled t-tests per subject and a TOST equivalence test for selection vs no selection. |
 | `make_fig2.py` | Draws Figure 2 (simulation). |
 | `make_fig3.py` | Draws Figure 3 (where whole-brain selection puts its voxels: selection-frequency maps, share inside VT, decoding with VT removed). |

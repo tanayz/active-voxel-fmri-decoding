@@ -10,3 +10,20 @@ nilearn_cache/
 *.aux
 *.bbl
 *.blg
+
+# manuscripts, submission material and generated macros stay out of this code-only repository
+*.tex
+*.bib
+*.bst
+*.sty
+*.csl
+*.docx
+*.doc
+*.zip
+*_Submission/
+*submission*/
+preprint*/
+cover_letter*
+suggested_reviewers*
+abstract*.txt
+
