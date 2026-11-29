@@ -1,5 +1,5 @@
 """
-Generate paper/numbers_biorxiv.tex -- LaTeX macros for every number in the bioRxiv manuscript
+Generate paper/numbers_biorxiv.tex -- LaTeX macros for every number in the manuscript
 that comes from a results file, so tables and prose update mechanically when results change.
 
 Sources (all optional; a missing file falls back to the values recorded in RESEARCH_NOTES.md and

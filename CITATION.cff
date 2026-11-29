@@ -9,8 +9,8 @@ authors:
     affiliation: Independent Researcher
 repository-code: "https://github.com/tanayz/active-voxel-fmri-decoding"
 license: MIT
-version: "1.1.0"
-date-released: "2026-08-27"
+version: "1.2.0"
+date-released: "2026-11-29"
 keywords:
   - fMRI
   - multivariate pattern analysis
@@ -23,13 +23,13 @@ keywords:
   - scikit-learn
 preferred-citation:
   type: article
-  title: "Active-Voxel Selection for Small-Sample fMRI Decoding: Dataset-Dependent Preprocessing and the Cost of Cross-Validation Leakage"
+  title: "Anatomical Priors and Voxel Selection as Interchangeable Dimensionality Controls in fMRI Decoding: A Leakage-Free Study"
   authors:
     - family-names: Chowdhury
       given-names: Tanay
       affiliation: Independent Researcher
   year: 2026
   journal: "Research Square (preprint)"
-  doi: "10.21203/rs.3.rs-10828698/v1"
-  url: "https://doi.org/10.21203/rs.3.rs-10828698/v1"
-  notes: "Preprint; under review at a peer-reviewed journal. Please cite the journal version once available."
+  doi: "10.21203/rs.3.rs-10828698/v2"
+  url: "https://doi.org/10.21203/rs.3.rs-10828698/v2"
+  notes: "Preprint, version 2."

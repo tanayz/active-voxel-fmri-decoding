@@ -1,5 +1,5 @@
 """
-Figure 1 for the bioRxiv manuscript: per-subject nested-CV accuracy (mean +/- SD over outer folds) for
+Figure 1 for the manuscript: per-subject nested-CV accuracy (mean +/- SD over outer folds) for
 (A) Haxby -- whole-VT baseline vs VT-restricted active-voxel selection, with the permutation null, and
 (B) StarPlus -- beta-series + active-voxel selection vs the original active-ROI method, with the null.
 

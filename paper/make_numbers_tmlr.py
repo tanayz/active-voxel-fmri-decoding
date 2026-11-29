@@ -1,4 +1,4 @@
-"""Macros for the TMLR manuscript that are not in numbers_biorxiv.tex: the closed-form selection-bias
+"""Macros for the manuscript that are not in numbers_biorxiv.tex: the closed-form selection-bias
 check (selection_bias_theory.json) and the selector / classifier robustness analysis
 (sel_robust_{a,b,c}.json). Writes numbers_tmlr.tex (one macro per line).
 Usage: python make_numbers_tmlr.py <extras_dir>"""

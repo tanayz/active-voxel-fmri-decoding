@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Final assembly for the bioRxiv manuscript: merge per-subject Haxby results -> regenerate number macros
+# Final assembly for the manuscript: merge per-subject Haxby results -> regenerate number macros
 # -> redraw Figure 1 -> compile (pdflatex, bibtex, pdflatex x2) -> sanity checks.
 #
 # Usage (from paper/):  bash build_biorxiv.sh <results_dir>

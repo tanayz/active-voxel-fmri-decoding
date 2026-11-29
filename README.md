@@ -1,8 +1,8 @@
 # Active-Voxel/ROI Selection for Small-Sample fMRI Decoding
 
-Code accompanying the paper *"Active-Voxel Selection for Small-Sample fMRI Decoding: Dataset-Dependent
-Preprocessing and the Cost of Cross-Validation Leakage"* (Chowdhury, 2026). Preprint: Research Square,
-doi:[10.21203/rs.3.rs-10828698/v1](https://doi.org/10.21203/rs.3.rs-10828698/v1).
+Code accompanying the paper *"Anatomical Priors and Voxel Selection as Interchangeable Dimensionality Controls in
+fMRI Decoding: A Leakage-Free Study"* (Chowdhury, 2026). Preprint: Research Square,
+doi:[10.21203/rs.3.rs-10828698/v2](https://doi.org/10.21203/rs.3.rs-10828698/v2).
 
 This repository contains the scripts needed to reproduce every number reported in the paper. It does not
 include exploratory/debugging scripts or abandoned experimental variants that did not make it into the
@@ -55,13 +55,13 @@ tier).
 | `haxby_selector_robustness.py` | Robustness of the selection-versus-prior comparison to the selector and the classifier: for the whole-brain and VT pools, the nested leave-one-run-out protocol with the summed one-vs-rest F ranking, the multi-class ANOVA F ranking, random voxels, the highest-variance voxels and principal components (logistic regression), and with a linear and a Gaussian-kernel SVM without and with selection; C = 1, k chosen in the inner loop, everything fitted on training runs only. Edit `SUBJECTS` to split across kernels. |
 | `haxby_rbf_tuned.py` | The Gaussian-kernel SVM arms of `haxby_selector_robustness.py` with C and the kernel width tuned in the inner loop (precomputed kernels, so the grid is cheap); also recomputes the default-hyperparameter arm as a check on the implementation. |
 | `haxby_null_leakage.py` | The nilearn example (ungrouped cv=5 and run-grouped) and the pre-fix sweep (whole brain, VT) scored on real and block-permuted labels. |
-| `haxby_ladder.py` | Decomposition ladder (Table II rows 3-5 and the all-subject ladder table): the nilearn example's pipeline restricted to the VT mask, then + feature standardization, then + one-vs-rest logistic regression at C=1, all leave-one-run-out. Shows how the gap between the run-grouped tutorial and our no-selection pipeline splits between anatomical prior, scaling, classifier and tuning. |
-| `haxby_nilearn_baseline.py` | Pinned-version reproduction of nilearn's `plot_haxby_multiclass.py` example (Table II, both nilearn rows): the identical SelectKBest+SVC pipeline scored with the example's ungrouped `cv=5` and with leave-one-run-out, so the fold assignment is the only difference. |
-| `haxby_benchmark.py` | Original (unpinned) run of the nilearn baseline plus the pre-fix leaky voxel-ranking pipeline used to quantify the leakage bug's impact (leakage table) against the fixed version below. The Table II nilearn numbers now come from `haxby_nilearn_baseline.py`. |
+| `haxby_ladder.py` | Decomposition ladder (the tutorial-to-standard-analysis ladder tables): the nilearn example's pipeline restricted to the VT mask, then + feature standardization, then + one-vs-rest logistic regression at C=1, all leave-one-run-out. Shows how the gap between the run-grouped tutorial and our no-selection pipeline splits between anatomical prior, scaling, classifier and tuning. |
+| `haxby_nilearn_baseline.py` | Pinned-version reproduction of nilearn's `plot_haxby_multiclass.py` example (the two nilearn rows of the ladder table): the identical SelectKBest+SVC pipeline scored with the example's ungrouped `cv=5` and with leave-one-run-out, so the fold assignment is the only difference. |
+| `haxby_benchmark.py` | Original (unpinned) run of the nilearn baseline plus the pre-fix leaky voxel-ranking pipeline used to quantify the leakage bug's impact (leakage table) against the fixed version below. The nilearn numbers in the ladder table now come from `haxby_nilearn_baseline.py`. |
 | `haxby_raw_nested_cv.py` | Fixed, leak-free raw-frame active-voxel selection, whole brain, all 6 subjects (preprocessing table, "Raw, whole brain" column; also the fixed counterpart used to quantify the raw-frame leakage delta). |
-| `haxby_raw_vt_nested_cv.py` | Earlier variant of the final analysis with an 11-fold leave-one-run-out inner loop and a larger grid (71.7% mean; cited in the text for continuity with the journal submission). Superseded by `haxby_vt_final.py`. |
+| `haxby_raw_vt_nested_cv.py` | Earlier variant of the final analysis with an 11-fold leave-one-run-out inner loop and a larger grid (71.7% mean; reported in the text as an analysis variant). Superseded by `haxby_vt_final.py`. |
 | `haxby_vt_nested_cv.py` | GLM beta-series + VT-restricted active-voxel selection (preprocessing table, "Beta, VT" column; 66.8% mean). |
-| `haxby_raw_permutation_test.py` | Earlier fixed-pipeline permutation test of the *whole-brain* raw-frame track. Kept for the record; its p-values are no longer reported because it tested a different pipeline than the one in Table III and chose its fixed hyperparameters on the full dataset. Superseded by the full-procedure test in `haxby_vt_final.py`. |
+| `haxby_raw_permutation_test.py` | Earlier fixed-pipeline permutation test of the *whole-brain* raw-frame track. Kept for the record; its p-values are no longer reported because it tested a different pipeline than the one in the paper and chose its fixed hyperparameters on the full dataset. Superseded by the full-procedure test in `haxby_vt_final.py`. |
 | `haxby_hyperalignment_sanity.py` | Cross-subject hyperalignment negative result (52.8% solo vs. 25.1% pooled for subject 4). |
 
 ### Simulation (`simulation/`)
@@ -109,17 +109,14 @@ please cite the paper (GitHub's "Cite this repository" button uses `CITATION.cff
 ```bibtex
 @article{chowdhury2026activevoxel,
   author  = {Chowdhury, Tanay},
-  title   = {Active-Voxel Selection for Small-Sample {fMRI} Decoding: Dataset-Dependent
-             Preprocessing and the Cost of Cross-Validation Leakage},
+  title   = {Anatomical Priors and Voxel Selection as Interchangeable Dimensionality Controls
+             in {fMRI} Decoding: A Leakage-Free Study},
   journal = {Research Square (preprint)},
   year    = {2026},
-  doi     = {10.21203/rs.3.rs-10828698/v1},
-  url     = {https://doi.org/10.21203/rs.3.rs-10828698/v1}
+  doi     = {10.21203/rs.3.rs-10828698/v2},
+  url     = {https://doi.org/10.21203/rs.3.rs-10828698/v2}
 }
 ```
-
-A peer-reviewed version is under review; this entry will be updated with the journal reference when it
-is available.
 
 ## License
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Brain Structure and Function manuscript: regenerate numbers and Figures 1-2 (build_biorxiv.sh), draw
+# Manuscript with the anatomical analysis: regenerate numbers and Figures 1-2 (build_biorxiv.sh), draw
 # Figure 3 (anatomy), then compile main_bsf.tex and the Online Resource main_bsf_supp.tex.
 #
 # Usage (from paper/):  MAPS=<dir with selfreq/vt/meanepi NIfTIs> bash build_bsf.sh <results_dir>

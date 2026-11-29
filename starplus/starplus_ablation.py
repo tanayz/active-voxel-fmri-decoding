@@ -1,5 +1,5 @@
 """
-StarPlus attribution ablation (requested implicitly by the JBHI screening comments): the paper's
+StarPlus attribution ablation: the paper's
 headline StarPlus result combines TWO changes relative to the active-ROI comparison column --
 beta-series features AND active-voxel selection -- so the gain could not be assigned to the
 selection strategy. This script isolates the selection step on the beta-series features:
