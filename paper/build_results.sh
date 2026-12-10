@@ -42,6 +42,7 @@ EXTRAS="${EXTRAS:-$RUN/robustness_output}"
 [ -d "$EXTRAS" ] && ARGS+=(--extras "$EXTRAS")
 $PY make_numbers.py "${ARGS[@]}"
 [ -f "$EXTRAS/selection_bias_theory.json" ] && $PY make_numbers_robustness.py "$EXTRAS"
+[ -f "$EXTRAS/localizer_94subj_results.json" ] && $PY make_numbers_upgrades.py "$EXTRAS"
 
 FIGARGS=(--haxby-final haxby_vt_final_results.json
          --starplus "$RUN/starplus_nested_output/starplus_nested_cv_results.json"
@@ -50,10 +51,14 @@ FIGARGS=(--haxby-final haxby_vt_final_results.json
 $PYPLOT make_figures.py "${FIGARGS[@]}" 2>&1 | grep -v -i "warn" || true
 [ -f "$EXTRAS/leakage_simulation.json" ] && { $PYPLOT make_fig2.py "$EXTRAS/leakage_simulation.json" 2>&1 | grep -v -i "warn" || true; }
 [ -n "${MAPS:-}" ] && { $PYPLOT make_fig3.py "$MAPS" "$EXTRAS" haxby_vt_final_results.json 2>&1 | grep -v -i "warn" || true; }
-[ -f "$EXTRAS/selection_bias_theory.json" ] && { $PYPLOT make_fig4.py "$EXTRAS/selection_bias_theory.json" 2>&1 | grep -v -i "warn" || true; }
+[ -f "$EXTRAS/selection_bias_theory.json" ] && { $PYPLOT make_fig4.py "$EXTRAS/selection_bias_theory.json" "$EXTRAS/correlated_selection_bias.json" "$EXTRAS/localizer_94subj_results.json" . 2>&1 | grep -v -i "warn" || true; }
+[ -n "${MAPS:-}" ] && [ -f "$MAPS/localizer_mni_selection_freq.nii.gz" ] && [ -f "$EXTRAS/localizer_94subj_results.json" ] && {
+    $PYPLOT make_fig5.py "$MAPS" "$EXTRAS/localizer_94subj_results.json" . 2>&1 | grep -v -i "warn" || true
+    [ -f "$EXTRAS/correlated_selection_bias.json" ] && { $PYPLOT make_graphical_abstract.py "$MAPS" "$EXTRAS/localizer_94subj_results.json" "$EXTRAS/correlated_selection_bias.json" . 2>&1 | grep -v -i "warn" || true; }
+}
 
 echo "--- checks ---"
-for f in numbers.tex numbers_robustness.tex; do
+for f in numbers.tex numbers_robustness.tex numbers_upgrades.tex; do
     [ -f "$f" ] && echo "$f: unresolved macros (should be 0): $(grep -c '{?}' "$f" || true); PENDING markers (should be 0): $(grep -c PENDING "$f" || true)"
 done
 

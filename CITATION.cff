@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this code or the leakage/permutation-testing procedures it implements, please cite the preprint below (preferred-citation)."
 type: software
-title: "active-voxel-fmri-decoding: nested-CV fMRI decoding pipelines for StarPlus and Haxby"
+title: "active-voxel-fmri-decoding: nested-CV fMRI decoding pipelines for StarPlus, Haxby, and Brainomics/Localizer"
 authors:
   - family-names: Chowdhury
     given-names: Tanay
@@ -9,8 +9,8 @@ authors:
     affiliation: Independent Researcher
 repository-code: "https://github.com/tanayz/active-voxel-fmri-decoding"
 license: MIT
-version: "1.2.0"
-date-released: "2026-11-29"
+version: "1.3.0"
+date-released: "2026-12-10"
 keywords:
   - fMRI
   - multivariate pattern analysis
